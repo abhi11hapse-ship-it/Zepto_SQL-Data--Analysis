@@ -41,21 +41,11 @@ quantity: Number of units per package (mixed with grams for loose produce)
 🔧 Project Workflow
 Here’s a step-by-step breakdown of what we do in this project:
 
-1. Database & Table Creation
-We start by creating a SQL table with appropriate data types:
+1. Database & Table Alteration
 
-CREATE TABLE zepto (
-  sku_id SERIAL PRIMARY KEY,
-  category VARCHAR(120),
-  name VARCHAR(150) NOT NULL,
-  mrp NUMERIC(8,2),
-  discountPercent NUMERIC(5,2),
-  availableQuantity INTEGER,
-  discountedSellingPrice NUMERIC(8,2),
-  weightInGms INTEGER,
-  outOfStock BOOLEAN,
-  quantity INTEGER
-);
+create database zepto_project ;
+alter table zepto_v2
+add COLUMN sku_id INT AUTO_INCREMENT PRIMARY KEY first ;
 
 2. Data Import
 Loaded CSV data into a MySQL table using the Import Wizard in MySQL Workbench
